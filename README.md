@@ -10,13 +10,20 @@ The same projects are available to [Claude Code](https://docs.anthropic.com/en/d
 
 ## Install
 
-1. Download **StartSite-win-Setup.exe** from the [latest release](https://github.com/hrabafh-debug/StartSite/releases/latest).
-2. Run it. StartSite installs for your user only (no admin rights) and adds shortcuts to the desktop and the Start menu.
-3. Launch StartSite. When a new version is out, the app shows a banner with **Update and restart**.
+There is no packaged installer yet, so for now you build StartSite from source on Windows.
 
-Everything StartSite needs is bundled, including Node.js. You only need the tools your own projects use: Node.js for npm projects, the .NET SDK for ASP.NET, Docker Desktop for Docker projects.
+You need Node.js 20 or newer and the .NET 10 SDK with the MAUI workload (`dotnet workload install maui-windows`).
 
-Windows may show a SmartScreen warning because the installer is not code-signed. Click **More info** and **Run anyway**.
+```bash
+git clone https://github.com/hrabafh-debug/StartSite.git
+cd StartSite
+npm install
+npm run build
+npm run build:desktop
+npm run shortcut
+```
+
+The last command adds shortcuts to the desktop and the Start menu. Your own projects need their usual tools: the .NET SDK for ASP.NET, Docker Desktop for Docker projects.
 
 ## Features
 
